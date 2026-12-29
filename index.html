@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d2d">
+  <meta name="description" content="Интерактивный отчёт NovaSkill о переходе к собственному отделу продаж.">
+  <title>NovaSkill — решение по отделу продаж</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="calculations.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main" aria-label="NovaSkill, к началу отчёта">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        NovaSkill
+      </a>
+      <span class="topbar-caption">Отчёт для коммерческого директора</span>
+      <nav aria-label="Разделы отчёта">
+        <a href="#traffic">Поток</a>
+        <a href="#funnel">Воронка</a>
+        <a href="#staff">Штат</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="report-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Коммерческая аналитика <span class="eyebrow-divider" aria-hidden="true"></span> Июнь–август 2026</p>
+          <h1 id="report-title">Свой отдел продаж<br class="desktop-break"> <em>через пилот</em></h1>
+          <p class="hero-lead">Передайте своей команде горячие заявки и вечерний поток. На обычный день нужно 7 менеджеров в смене. Расширяйте пилот, если команда выдержит SLA и сохранит конверсию.</p>
+          <button class="primary" id="show-recommendation" type="button" aria-expanded="false" aria-controls="recommendation-body">
+            Показать рекомендацию <span aria-hidden="true">↘</span>
+          </button>
+        </div>
+        <aside class="hero-signals" aria-label="Ключевые показатели">
+          <p class="hero-signals-title">Что влияет на решение</p>
+          <dl>
+            <div><dt>Рост тёплых контактов<span>Июнь → август</span></dt><dd id="hero-growth">1,9×</dd></div>
+            <div><dt>Доля вечернего потока<span>С 18:30 до 22:30</span></dt><dd id="hero-evening">64%</dd></div>
+            <div><dt>Первое касание<span>Медиана на аутсорсе</span></dt><dd class="median-value" id="hero-median">8 ч 40 мин</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="wrap report">
+      <section class="report-section" id="traffic" aria-labelledby="traffic-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Входящий поток</p>
+            <h2 id="traffic-title">Тёплый поток почти удвоился</h2>
+          </div>
+          <p>С июня по август число тёплых контактов выросло с 92 до 176 в день. Основной поток приходит вечером, а запуски дают отдельные всплески.</p>
+        </div>
+        <div class="traffic-grid">
+          <div class="card trend-card">
+            <div class="card-heading">
+              <h3>В день по месяцам</h3>
+              <fieldset class="segmented" id="period-switch">
+                <legend class="sr-only">Месяц</legend>
+                <label><input type="radio" name="period" value="jun"><span>Июнь</span></label>
+                <label><input type="radio" name="period" value="jul"><span>Июль</span></label>
+                <label><input type="radio" name="period" value="aug" checked><span>Август</span></label>
+              </fieldset>
+            </div>
+            <div class="trend-kpis" aria-live="polite" aria-atomic="true">
+              <div><strong id="period-warm">176</strong><span><i class="key key-warm"></i>Тёплых контактов</span></div>
+              <div><strong id="period-hot">18</strong><span><i class="key key-hot"></i>Горячих заявок</span></div>
+              <div class="trend-ratio"><strong id="period-ratio">9,8 : 1</strong><span>Тёплые к горячим</span></div>
+            </div>
+            <div id="period-chart" class="period-chart" role="img" aria-label="Обращения в день по месяцам"></div>
+            <p class="card-note">Категории показаны отдельно. Пересечение выборок неизвестно.</p>
+          </div>
+          <div class="card launch-card">
+            <h3>Вечерний поток и запуски</h3>
+            <div class="evening-stat">
+              <strong id="launch-evening">64%</strong>
+              <span>контактов за 4 часа<br><b id="launch-window">18:30–22:30</b></span>
+            </div>
+            <div class="evening-track" aria-hidden="true"><span id="evening-fill"></span></div>
+            <p class="eyebrow launch-label">В дни живого запуска</p>
+            <dl class="line-stats">
+              <div><dt>Новые контакты в среднем</dt><dd id="launch-average">420</dd></div>
+              <div><dt>Новые контакты в пике</dt><dd id="launch-peak">690</dd></div>
+              <div><dt>Горячие заявки в пике</dt><dd id="launch-hot">86</dd></div>
+              <div><dt>Типичная длительность всплеска</dt><dd id="launch-days">2 дня</dd></div>
+            </dl>
+            <p class="card-note">Отдел обрабатывает заявки 7 дней в неделю.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section" id="outsourcing" aria-labelledby="outsourcing-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Текущая обработка</p>
+            <h2 id="outsourcing-title">Клиенты долго ждут первого касания</h2>
+          </div>
+          <p>У подрядчика в среднем 9,2 менеджера в смене. При этом только 6% обращений получают ответ в первые 15 минут.</p>
+        </div>
+        <div class="operation-grid">
+          <div class="card speed-card">
+            <h3>Скорость реакции</h3>
+            <dl class="speed-stats">
+              <div><dt>медиана первого касания</dt><dd id="speed-median">8 ч 40 мин</dd></div>
+              <div><dt>ответ за 15 минут</dt><dd id="speed-15">6%</dd></div>
+              <div><dt>ответ за 3 рабочих часа</dt><dd id="speed-3h">34%</dd></div>
+            </dl>
+            <p class="automation">На <strong id="automation-share">65%</strong> входящих сообщений сначала отвечает только автоматика. Менеджер подключается позже или не подключается.</p>
+          </div>
+          <div class="card team-card">
+            <h3>Команда подрядчика</h3>
+            <dl class="line-stats">
+              <div><dt>Менеджеров в штате / в смене</dt><dd id="team-size">12 / 9,2</dd></div>
+              <div><dt>Попыток звонка</dt><dd id="team-calls">96</dd></div>
+              <div><dt>Сообщений</dt><dd id="team-messages">118</dd></div>
+              <div><dt>Телефон, включая гудки</dt><dd id="team-phone">128 мин</dd></div>
+              <div><dt>Зафиксированная активность</dt><dd id="team-active">6,2 ч</dd></div>
+            </dl>
+            <p class="card-note">Активность указана на одного менеджера за день.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section" id="funnel" aria-labelledby="funnel-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Конверсия</p>
+            <h2 id="funnel-title">Горячие заявки чаще доходят до оплаты</h2>
+          </div>
+          <p>За 14 дней полную оплату вносят 43 из 100 горячих заявок и 7 из 100 тёплых контактов.</p>
+        </div>
+        <div class="card funnel-card">
+          <div class="card-heading">
+            <h3 id="funnel-base">Из 100 горячих заявок</h3>
+            <fieldset class="segmented" id="funnel-switch">
+              <legend class="sr-only">Тип обращений</legend>
+              <label><input type="radio" name="funnel" value="warm"><span>Тёплые контакты</span></label>
+              <label><input type="radio" name="funnel" value="hot" checked><span>Горячие заявки</span></label>
+            </fieldset>
+          </div>
+          <dl class="funnel-steps" id="funnel-steps" aria-live="polite" aria-atomic="true">
+            <div><dt>Начали диалог</dt><dd><div class="funnel-track" aria-hidden="true"><span style="--value: 82%"></span></div><strong>82%</strong></dd></div>
+            <div><dt>Оформили заказ или внесли деньги</dt><dd><div class="funnel-track" aria-hidden="true"><span style="--value: 61%"></span></div><strong>61%</strong></dd></div>
+            <div><dt>Полностью оплатили за 14 дней</dt><dd><div class="funnel-track" aria-hidden="true"><span style="--value: 43%"></span></div><strong>43%</strong></dd></div>
+          </dl>
+          <p class="card-note">Каждый процент рассчитан от исходных 100 обращений своей категории. Разница конверсий помогает выбрать приоритет пилота.</p>
+        </div>
+      </section>
+
+      <section class="report-section" id="staff" aria-labelledby="staff-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Модель штата</p>
+            <h2 id="staff-title">7 менеджеров на обычный день</h2>
+          </div>
+          <p>В расчёте 48 полезных часов в день, 7 полезных часов на смену и работа 7 дней в неделю. Пики запуска планируются отдельно.</p>
+        </div>
+        <div class="staff-grid">
+          <div class="card scenario-card">
+            <div class="card-heading">
+              <h3>Менеджеров в смене</h3>
+              <span class="status" id="shift-status" data-status="balance">Баланс</span>
+            </div>
+            <div class="stepper">
+              <button type="button" id="shift-minus" aria-label="Уменьшить число менеджеров">−</button>
+              <span id="shift-count" aria-hidden="true">7</span>
+              <button type="button" id="shift-plus" aria-label="Увеличить число менеджеров">+</button>
+            </div>
+            <label for="shift-range" class="sr-only">Менеджеров в смене</label>
+            <input type="range" id="shift-range" min="4" max="12" value="7" step="1" aria-describedby="scenario-thresholds">
+            <div class="range-ticks" aria-hidden="true"><span id="range-min">4</span><span id="range-max">12</span></div>
+            <div class="scenario-output" aria-live="polite" aria-atomic="true" id="scenario-result">
+              <strong id="shift-load">6,86 ч</strong>
+              <span>нагрузки на менеджера в день</span>
+              <p id="shift-difference">7 в смене · баланс. Доступно 49 ч, запас 1 ч.</p>
+            </div>
+            <p class="card-note" id="scenario-thresholds">До 6 — дефицит · 7 — баланс · от 8 — резерв.</p>
+          </div>
+          <div class="card bases-card">
+            <h3>Сколько людей в штате</h3>
+            <dl class="line-stats formula-list">
+              <div><dt>На смену<span id="formula-shift">⌈48 ÷ 7⌉</span></dt><dd id="base-shift">7</dd></div>
+              <div><dt>6 смен в неделю<span id="formula-six">⌈48 × 7 ÷ (7 × 6)⌉</span></dt><dd id="base-six">8</dd></div>
+              <div><dt>График 5/2<span id="formula-five">⌈48 × 7 ÷ (7 × 5)⌉</span></dt><dd id="base-five">10</dd></div>
+              <div class="reserve-row"><dt>5/2 с резервом<span id="formula-reserve">10 + 2</span></dt><dd id="base-reserve">12</dd></div>
+            </dl>
+            <p class="card-note" id="schedule-note"><b>График.</b> При 6 сменах 8 человек дают 48 выходов в неделю. Для 7 полных смен в день нужен 49-й выход, поэтому без подмены потребуется 9 человек.</p>
+            <p class="card-note"><b>Допущение.</b> Две дополнительные позиции — под отсутствия и усиление вечеров. Их доступность зависит от графика. Покрытие запуска на 690 контактов расчёт не подтверждает.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section recommendation" id="recommendation" aria-labelledby="recommendation-title">
+        <p class="eyebrow">Управленческое решение</p>
+        <h2 id="recommendation-title" tabindex="-1">Запустить пилот, расширять по результатам</h2>
+        <p>Начните с горячих заявок и вечерних смен. На время пилота оставьте подрядчику часть потока и возможность подхватить запуск.</p>
+        <details id="recommendation-details">
+          <summary id="recommendation-summary">План пилота и условия перехода</summary>
+          <div class="recommendation-body" id="recommendation-body">
+            <ol class="pilot-plan">
+              <li><h3>Подготовить смены</h3><p>Обучить команду и настроить очереди для горячих заявок. Усилить слот 18:30–22:30, предусмотреть дополнительную смену на два дня запуска и подхват подрядчиком.</p></li>
+              <li><h3>Провести 4-недельный пилот</h3><p>Целевой SLA пилота — первое человеческое касание до 15 минут минимум у 80% горячих заявок в покрываемые часы. По вечерам контролировать очередь, ежедневно выборочно проверять звонки и переписки.</p></li>
+              <li><h3>Решить на сопоставимых данных</h3><p>Сравнить с аутсорсом по типу заявки и времени поступления. При выполнении SLA и сохранении 14-дневной конверсии на завершённых когортах расширять поток. До масштабирования сравнить полные затраты и проверить нагрузку на запуске.</p></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <noscript><p class="card-note">Для переключателей и расчёта сценария включите JavaScript в браузере.</p></noscript>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <span>NovaSkill</span>
+    <p>Вымышленные данные задания · CRM, телефония и платформа курса · Июнь–август 2026</p>
+  </footer>
+</body>
+</html>
